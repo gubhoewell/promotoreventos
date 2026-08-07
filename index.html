@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Seja um Promotor de Evento Point 43</title>
+  <meta name="description" content="Organize e execute eventos de beach tennis com a marca, a estrutura e o público do Point 43 — e ganhe por resultado. Candidate-se ao Programa de Promotores de Evento.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://gubhoewell.github.io/promotoreventos/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://gubhoewell.github.io/promotoreventos/">
+  <meta property="og:title" content="Seja um Promotor de Evento Point 43">
+  <meta property="og:description" content="Organize e execute eventos de beach tennis com a marca, a estrutura e o público do Point 43 — e ganhe por resultado.">
+  <meta property="og:locale" content="pt_BR">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --preto: #0A0A0A;
+      --amarelo: #FFE000;
+      --branco: #FFFFFF;
+      --cinza-escuro: #111111;
+      --cinza-medio: #1A1A1A;
+      --cinza-texto: #666666;
+      --cinza-muted: #444444;
+    }
+
+    html { scroll-behavior: smooth; background: var(--preto); }
+    body { font-family: 'Montserrat', sans-serif; background: var(--preto); color: var(--branco); -webkit-font-smoothing: antialiased; }
+
+    .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(10,10,10,0.95); backdrop-filter: blur(12px);
+      border-bottom: 1px solid #1a1a1a;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 5%; height: 68px;
+    }
+    .nav-logo { font-family: 'Bebas Neue', sans-serif; font-size: 1.8rem; color: var(--branco); letter-spacing: 2px; text-decoration: none; }
+    .nav-links { display: flex; gap: 2rem; list-style: none; align-items: center; }
+    .nav-links a { color: var(--cinza-texto); text-decoration: none; font-size: 0.88rem; font-weight: 500; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--branco); }
+    .nav-cta {
+      background: var(--amarelo); color: var(--preto) !important;
+      font-weight: 700 !important; font-size: 13px;
+      padding: 10px 22px; border-radius: 4px;
+    }
+    .nav-cta:hover { opacity: 0.88; }
+
+    /* ─── HERO ─── */
+    #hero {
+      min-height: 100vh; display: flex; align-items: center; justify-content: center;
+      flex-direction: column; text-align: center;
+      padding: 120px 5% 80px;
+      position: relative; overflow: hidden;
+    }
+    #hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 50% 30%, rgba(255,224,0,0.05) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    .hero-content { max-width: 960px; width: 100%; position: relative; }
+    .hero-eyebrow {
+      display: inline-block;
+      font-size: 11px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase;
+      color: var(--cinza-muted); border: 1px solid #333;
+      padding: 6px 16px; border-radius: 2px; margin-bottom: 32px;
+    }
+    .hero-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(48px, 8vw, 100px);
+      line-height: 0.9; letter-spacing: -0.02em;
+      margin-bottom: 32px;
+    }
+    .hero-title .gold { color: var(--amarelo); }
+    .hero-subtitle {
+      font-size: 1.1rem; color: #888; line-height: 1.7;
+      margin-bottom: 48px; max-width: 600px;
+      margin-left: auto; margin-right: auto;
+    }
+    .hero-buttons { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; }
+    .btn-primary {
+      background: var(--amarelo); color: var(--preto);
+      font-weight: 800; font-size: 15px; padding: 16px 36px;
+      border-radius: 4px; text-decoration: none; transition: opacity .2s;
+      display: inline-block; border: none; cursor: pointer;
+    }
+    .btn-primary:hover { opacity: 0.88; }
+    .btn-secondary {
+      background: transparent; color: var(--branco);
+      font-weight: 600; font-size: 15px; padding: 16px 36px;
+      border-radius: 4px; text-decoration: none;
+      border: 1.5px solid #444; transition: border-color .2s;
+      display: inline-block;
+    }
+    .btn-secondary:hover { border-color: var(--branco); }
+
+    /* ─── SEÇÕES ─── */
+    section { padding: 120px 5%; }
+    .section-tag { font-size: 11px; font-weight: 600; letter-spacing: 3px; color: var(--cinza-muted); text-transform: uppercase; margin-bottom: 20px; }
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      letter-spacing: -0.02em; line-height: 0.95;
+      margin-bottom: 20px;
+    }
+    .section-subtitle { font-size: 1rem; color: #888; line-height: 1.7; max-width: 600px; }
+    .section-header { margin-bottom: 64px; }
+
+    /* ─── O QUE É ─── */
+    #o-que-e { background: var(--cinza-escuro); }
+    .conceito-intro { max-width: 700px; margin-bottom: 64px; }
+    .conceito-intro p { font-size: 1.05rem; color: #888; line-height: 1.8; margin-bottom: 16px; }
+    .conceito-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2px; }
+    .conceito-card {
+      background: var(--cinza-medio); padding: 40px 32px;
+      border-top: 2px solid var(--amarelo);
+    }
+    .conceito-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 16px; color: var(--branco); }
+    .conceito-card p { font-size: 14px; color: #666; line-height: 1.7; }
+
+    /* ─── COMO FUNCIONA ─── */
+    #como-funciona { background: var(--preto); }
+    .passos-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
+    .passo-card { background: var(--cinza-escuro); border: 1px solid #1a1a1a; padding: 40px 32px; }
+    .passo-num {
+      font-family: 'Bebas Neue', sans-serif; font-size: 3rem;
+      color: var(--amarelo); line-height: 1; margin-bottom: 20px;
+    }
+    .passo-card h3 { font-size: 0.95rem; font-weight: 700; margin-bottom: 12px; }
+    .passo-card p { font-size: 14px; color: #666; line-height: 1.7; }
+    .passos-row2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2px; margin-top: 2px; }
+
+    /* ─── O QUE VOCÊ RECEBE ─── */
+    #recebe { background: var(--cinza-escuro); }
+    .recebe-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
+    .recebe-card {
+      background: var(--cinza-medio); padding: 40px 32px;
+      transition: background 0.2s;
+    }
+    .recebe-card:hover { background: #1e1e1e; }
+    .recebe-icon { width: 40px; height: 40px; color: var(--amarelo); margin-bottom: 20px; }
+    .recebe-card h3 { font-size: 0.95rem; font-weight: 700; margin-bottom: 12px; }
+    .recebe-card p { font-size: 14px; color: #666; line-height: 1.7; }
+    .recebe-card.destaque { border-top: 2px solid var(--amarelo); }
+    .recebe-card.destaque h3 { color: var(--amarelo); }
+
+    /* ─── CALENDÁRIO ─── */
+    #calendario { background: var(--preto); }
+    .cal-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; }
+    .cal-card {
+      background: var(--cinza-escuro); border: 1px solid #1a1a1a;
+      padding: 32px 24px; display: flex; flex-direction: column; gap: 12px;
+    }
+    .cal-mes { font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--amarelo); }
+    .cal-nome { font-family: 'Bebas Neue', sans-serif; font-size: 1.7rem; line-height: 1; letter-spacing: -0.01em; }
+    .cal-formato { font-size: 13px; color: #888; line-height: 1.6; }
+    .cal-cidade { font-size: 12px; color: #555; }
+    .cal-status {
+      margin-top: auto; font-size: 11px; font-weight: 700; letter-spacing: 1px;
+      color: var(--amarelo); border: 1px solid rgba(255,224,0,0.3);
+      padding: 6px 10px; border-radius: 3px; text-align: center;
+    }
+    .cal-nota { font-size: 12px; color: #333; margin-top: 32px; max-width: 700px; line-height: 1.6; }
+
+    /* ─── MÍDIA KIT ─── */
+    #midia-kit { background: var(--cinza-escuro); }
+    .midia-kit-box {
+      display: flex; align-items: center; justify-content: space-between; gap: 32px;
+      background: var(--cinza-medio); border: 1px solid #262626; padding: 48px 40px;
+      flex-wrap: wrap;
+    }
+    .midia-kit-text { max-width: 560px; }
+    .midia-kit-text h3 { font-family: 'Bebas Neue', sans-serif; font-size: 2rem; letter-spacing: -0.01em; margin-bottom: 12px; }
+    .midia-kit-text p { font-size: 14px; color: #888; line-height: 1.7; }
+    .midia-kit-text .aviso { font-size: 12px; color: #555; margin-top: 12px; }
+
+    /* ─── PARA QUEM ─── */
+    #para-quem { background: var(--preto); }
+    .para-quem-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
+    .para-quem-card { padding: 48px 40px; }
+    .para-quem-card.sim { background: rgba(255,224,0,0.04); border: 1px solid rgba(255,224,0,0.15); }
+    .para-quem-card.nao { background: rgba(255,0,0,0.03); border: 1px solid rgba(255,0,0,0.1); }
+    .para-quem-header { display: flex; align-items: center; gap: 12px; margin-bottom: 32px; }
+    .para-quem-header h3 { font-size: 0.9rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
+    .para-quem-card.sim .para-quem-header h3 { color: var(--amarelo); }
+    .para-quem-card.nao .para-quem-header h3 { color: #c0392b; }
+    .check-icon { width: 28px; height: 28px; flex-shrink: 0; }
+    .para-quem-lista { list-style: none; display: flex; flex-direction: column; gap: 16px; }
+    .para-quem-lista li { display: flex; gap: 12px; align-items: flex-start; font-size: 14px; color: #888; line-height: 1.6; }
+    .para-quem-lista li::before {
+      content: ''; width: 6px; height: 6px; border-radius: 50%;
+      flex-shrink: 0; margin-top: 7px;
+    }
+    .para-quem-card.sim .para-quem-lista li::before { background: var(--amarelo); }
+    .para-quem-card.nao .para-quem-lista li::before { background: #c0392b; }
+
+    /* ─── FORMULÁRIO DE CANDIDATURA ─── */
+    #cadastro { background: var(--cinza-escuro); }
+    .form-wrap { max-width: 640px; margin: 0 auto; }
+    .form-intro { text-align: center; margin-bottom: 48px; }
+    .form-box { display: flex; flex-direction: column; gap: 20px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .form-field { display: flex; flex-direction: column; gap: 8px; }
+    .form-field label { font-size: 12px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: #888; }
+    .form-field input, .form-field select, .form-field textarea {
+      background: var(--cinza-medio); border: 1px solid #2a2a2a; color: var(--branco);
+      padding: 14px 16px; border-radius: 4px; font-family: 'Montserrat', sans-serif;
+      font-size: 14px; outline: none; transition: border-color 0.2s;
+    }
+    .form-field input:focus, .form-field select:focus, .form-field textarea:focus { border-color: var(--amarelo); }
+    .form-field textarea { resize: vertical; min-height: 100px; }
+    .form-field select { cursor: pointer; }
+    .form-submit { margin-top: 12px; }
+    .form-msg { font-size: 13px; margin-top: 16px; text-align: center; min-height: 20px; }
+    .form-msg.sucesso { color: var(--amarelo); }
+    .form-msg.erro { color: #e05252; }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: #050505; border-top: 1px solid #111;
+      padding: 64px 5%;
+      display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 48px;
+    }
+    .footer-logo { font-family: 'Bebas Neue', sans-serif; font-size: 1.8rem; color: var(--branco); letter-spacing: 2px; margin-bottom: 12px; }
+    .footer-tagline { font-size: 13px; color: #444; line-height: 1.6; }
+    .footer-col h4 { font-size: 11px; font-weight: 600; color: var(--cinza-muted); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 20px; }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+    .footer-col ul a { text-decoration: none; color: #444; font-size: 13px; transition: color 0.2s; }
+    .footer-col ul a:hover { color: var(--branco); }
+    .footer-bottom {
+      background: #050505; border-top: 1px solid #111;
+      padding: 20px 5%; display: flex; justify-content: space-between; align-items: center;
+    }
+    .footer-copy { font-size: 11px; color: #2a2a2a; }
+
+    /* ─── RESPONSIVO ─── */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      section { padding: 72px 5%; }
+      .conceito-grid, .passos-grid, .recebe-grid, .cal-grid { grid-template-columns: 1fr; }
+      .passos-row2 { grid-template-columns: 1fr; }
+      .para-quem-grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      footer { grid-template-columns: 1fr; gap: 32px; }
+      .footer-bottom { flex-direction: column; gap: 8px; text-align: center; }
+      .hero-buttons { flex-direction: column; }
+      .hero-buttons .btn-primary, .hero-buttons .btn-secondary { text-align: center; }
+      .midia-kit-box { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="#hero" class="nav-logo">POINT 43</a>
+  <ul class="nav-links">
+    <li><a href="#como-funciona">Como funciona</a></li>
+    <li><a href="#calendario">Calendário</a></li>
+    <li><a href="#cadastro" class="nav-cta">Quero ser promotor</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-content">
+    <div class="hero-eyebrow reveal">Programa de Promotores de Evento · Point 43</div>
+    <h1 class="hero-title reveal">
+      Seja um<br><span class="gold">Promotor de Evento</span><br>Point 43
+    </h1>
+    <p class="hero-subtitle reveal">
+      Organize e execute eventos de beach tennis com a marca, a estrutura e o público do Point 43 — e ganhe por resultado, não por hora.
+    </p>
+    <div class="hero-buttons reveal">
+      <a href="#cadastro" class="btn-primary">Quero ser promotor</a>
+      <a href="#como-funciona" class="btn-secondary">Como funciona →</a>
+    </div>
+  </div>
+</section>
+
+<!-- O QUE É -->
+<section id="o-que-e">
+  <div class="conceito-intro reveal">
+    <div class="section-tag">O programa</div>
+    <h2 class="section-title">Um calendário. Muitos eventos. Você no comando local.</h2>
+    <p>O Point 43 está saindo de "um torneio grande por ano" pra um calendário recorrente — torneios e formatos como o <strong>Beach and Beff</strong> (churrasco + um dia inteiro de atividades na areia, sem precisar ser competição). Pra rodar isso em várias praças, a gente precisa de gente boa em campo: quem organiza, capta patrocínio local e executa no dia.</p>
+  </div>
+  <div class="conceito-grid">
+    <div class="conceito-card reveal">
+      <h3>Não precisa ser torneio</h3>
+      <p>Beach and Beff, mini-circuitos recreativos, confraternizações com atividades na areia — o formato se adapta ao seu público e à sua praça.</p>
+    </div>
+    <div class="conceito-card reveal">
+      <h3>Você não começa do zero</h3>
+      <p>Marca reconhecida, sistema de gestão pronto, mídia kit de patrocínio e suporte da equipe Point 43 — você entra com estrutura, não com uma ideia solta.</p>
+    </div>
+  </div>
+</section>
+
+<!-- COMO FUNCIONA -->
+<section id="como-funciona">
+  <div class="section-header reveal">
+    <div class="section-tag">O processo</div>
+    <h2 class="section-title">Como funciona.</h2>
+  </div>
+  <div class="passos-grid">
+    <div class="passo-card reveal">
+      <div class="passo-num">01</div>
+      <h3>Você se candidata</h3>
+      <p>Preenche o formulário com seu perfil, sua cidade e o evento de interesse no calendário.</p>
+    </div>
+    <div class="passo-card reveal">
+      <div class="passo-num">02</div>
+      <h3>Aprovação</h3>
+      <p>A equipe Point 43 avalia seu perfil e confirma o evento e a data com você.</p>
+    </div>
+    <div class="passo-card reveal">
+      <div class="passo-num">03</div>
+      <h3>Planejamento com suporte</h3>
+      <p>Você recebe o mídia kit, acesso ao sistema de gestão de eventos e o apoio da equipe pra montar o plano.</p>
+    </div>
+  </div>
+  <div class="passos-row2">
+    <div class="passo-card reveal">
+      <div class="passo-num">04</div>
+      <h3>Execução</h3>
+      <p>Você capta patrocínio local, divulga na sua praça e roda o evento do início ao fim no dia.</p>
+    </div>
+    <div class="passo-card reveal">
+      <div class="passo-num">05</div>
+      <h3>Comissão</h3>
+      <p>Você recebe uma % sobre tudo que o evento arrecadar — ingressos e patrocínio — depois do fechamento de contas.</p>
+    </div>
+  </div>
+</section>
+
+<!-- O QUE VOCÊ RECEBE -->
+<section id="recebe">
+  <div class="section-header reveal">
+    <div class="section-tag">O pacote</div>
+    <h2 class="section-title">O que você recebe como promotor.</h2>
+  </div>
+  <div class="recebe-grid">
+    <div class="recebe-card destaque reveal">
+      <svg class="recebe-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+      <h3>Comissão por resultado</h3>
+      <p>% sobre o total arrecadado no evento (ingressos + patrocínio) — quanto melhor o evento, maior o seu ganho.</p>
+    </div>
+    <div class="recebe-card reveal">
+      <svg class="recebe-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      <h3>Marca Point 43</h3>
+      <p>Chancela oficial pro seu evento, com toda a força e reconhecimento da marca na sua praça.</p>
+    </div>
+    <div class="recebe-card reveal">
+      <svg class="recebe-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+      <h3>Sistema de gestão de eventos</h3>
+      <p>O mesmo sistema usado no Torneio OPEN: inscrições, controle de patrocínio e checklist de tarefas.</p>
+    </div>
+    <div class="recebe-card reveal">
+      <svg class="recebe-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+      <h3>Mídia kit de patrocínio</h3>
+      <p>Material pronto pra você abordar marcas e negócios locais e vender cota de patrocínio.</p>
+    </div>
+    <div class="recebe-card reveal">
+      <svg class="recebe-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      <h3>Suporte da equipe</h3>
+      <p>Canal direto com a equipe Point 43 durante todo o planejamento — você não decide sozinho.</p>
+    </div>
+    <div class="recebe-card reveal">
+      <svg class="recebe-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+      <h3>Rede de eventos</h3>
+      <p>Você entra num calendário nacional em expansão — não é um evento isolado, é o começo de um histórico.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CALENDÁRIO -->
+<section id="calendario">
+  <div class="section-header reveal">
+    <div class="section-tag">O calendário</div>
+    <h2 class="section-title">Eventos abertos até o fim de 2026.</h2>
+    <p class="section-subtitle">Datas ainda são sugestão — se candidate pro evento que faz mais sentido pra você e ajustamos juntos.</p>
+  </div>
+  <div class="cal-grid">
+    <div class="cal-card reveal">
+      <div class="cal-mes">Setembro/26</div>
+      <div class="cal-nome">Beach and Beff #1</div>
+      <div class="cal-formato">Churrasco + circuito de atividades na areia</div>
+      <div class="cal-cidade">Londrina</div>
+      <div class="cal-status">Vaga aberta</div>
+    </div>
+    <div class="cal-card reveal">
+      <div class="cal-mes">Outubro/26</div>
+      <div class="cal-nome">Torneio Amador</div>
+      <div class="cal-formato">Torneio, categorias iniciante/intermediário</div>
+      <div class="cal-cidade">Londrina</div>
+      <div class="cal-status">Vaga aberta</div>
+    </div>
+    <div class="cal-card reveal">
+      <div class="cal-mes">Novembro/26</div>
+      <div class="cal-nome">Beach and Beff #2 — Sunset Cup</div>
+      <div class="cal-formato">Mini-torneio recreativo + festa ao pôr do sol</div>
+      <div class="cal-cidade">Londrina ou Arapongas</div>
+      <div class="cal-status">Vaga aberta</div>
+    </div>
+    <div class="cal-card reveal">
+      <div class="cal-mes">Dezembro/26</div>
+      <div class="cal-nome">Torneio de Encerramento</div>
+      <div class="cal-formato">Torneio + confraternização de fim de ano</div>
+      <div class="cal-cidade">Londrina</div>
+      <div class="cal-status">Vaga aberta</div>
+    </div>
+  </div>
+  <p class="cal-nota reveal">* O Torneio OPEN Point 43 (14-16/08/2026) segue gerido internamente e não faz parte deste programa.</p>
+</section>
+
+<!-- MÍDIA KIT -->
+<section id="midia-kit">
+  <div class="section-header reveal">
+    <div class="section-tag">Material de apoio</div>
+    <h2 class="section-title">Mídia kit de patrocínio.</h2>
+  </div>
+  <div class="midia-kit-box reveal">
+    <div class="midia-kit-text">
+      <h3>Baixe o mídia kit atualizado</h3>
+      <p>Material com os números do Point 43, formatos de exposição de marca e tiers de patrocínio — use pra abordar empresas e negócios locais na sua praça. Cada evento pode ter uma versão própria, conforme o porte e o público.</p>
+      <p class="aviso">⚠ Link do mídia kit pendente — assim que o Gustavo enviar o arquivo, ele entra aqui.</p>
+    </div>
+    <a href="#" class="btn-secondary" id="link-midia-kit">Baixar mídia kit</a>
+  </div>
+</section>
+
+<!-- PARA QUEM -->
+<section id="para-quem">
+  <div class="section-header reveal">
+    <div class="section-tag">Perfil</div>
+    <h2 class="section-title">Para quem é esse programa?</h2>
+  </div>
+  <div class="para-quem-grid">
+    <div class="para-quem-card sim reveal">
+      <div class="para-quem-header">
+        <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="#FFE000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        <h3>Para você se...</h3>
+      </div>
+      <ul class="para-quem-lista">
+        <li>Você gosta de organizar e tem energia pra tocar um evento do início ao fim</li>
+        <li>Você tem ou consegue captar patrocínio local</li>
+        <li>Você mora ou tem raiz na cidade do evento</li>
+        <li>Você tem disponibilidade pra planejar com antecedência</li>
+        <li>Você topa seguir o padrão de marca e qualidade Point 43</li>
+      </ul>
+    </div>
+    <div class="para-quem-card nao reveal">
+      <div class="para-quem-header">
+        <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="#c0392b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        <h3>Não é para você se...</h3>
+      </div>
+      <ul class="para-quem-lista">
+        <li>Você quer um bico pontual sem comprometimento com o resultado</li>
+        <li>Você espera remuneração fixa garantida, sem depender da execução</li>
+        <li>Você não tem tempo pra planejar com semanas de antecedência</li>
+        <li>Você não topa seguir o padrão de comunicação e marca do Point 43</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- FORMULÁRIO DE CANDIDATURA -->
+<section id="cadastro">
+  <div class="form-wrap">
+    <div class="form-intro reveal">
+      <div class="section-tag">Próximo passo</div>
+      <h2 class="section-title">Candidate-se pra ser promotor.</h2>
+      <p class="section-subtitle" style="margin: 0 auto;">Preenche o formulário abaixo — a equipe Point 43 entra em contato pra alinhar o evento e os próximos passos.</p>
+    </div>
+    <form class="form-box reveal" id="form-candidatura">
+      <div class="form-row">
+        <div class="form-field">
+          <label for="nome">Nome completo</label>
+          <input type="text" id="nome" name="nome" required>
+        </div>
+        <div class="form-field">
+          <label for="cidade">Cidade</label>
+          <input type="text" id="cidade" name="cidade" required>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-field">
+          <label for="whatsapp">WhatsApp</label>
+          <input type="tel" id="whatsapp" name="whatsapp" placeholder="(43) 99999-9999" required>
+        </div>
+        <div class="form-field">
+          <label for="email">E-mail</label>
+          <input type="email" id="email" name="email" required>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-field">
+          <label for="experiencia">Já organizou algum evento antes?</label>
+          <select id="experiencia" name="experiencia" required>
+            <option value="" disabled selected>Selecione</option>
+            <option value="sim-eventos-esportivos">Sim, eventos esportivos</option>
+            <option value="sim-outros-eventos">Sim, outros tipos de evento</option>
+            <option value="nao">Ainda não, mas quero começar</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="evento-interesse">Evento de interesse</label>
+          <select id="evento-interesse" name="evento_interesse" required>
+            <option value="" disabled selected>Selecione</option>
+            <option value="beach-and-beff-1">Beach and Beff #1 — Set/26</option>
+            <option value="torneio-amador">Torneio Amador — Out/26</option>
+            <option value="beach-and-beff-2">Beach and Beff #2 (Sunset Cup) — Nov/26</option>
+            <option value="torneio-encerramento">Torneio de Encerramento — Dez/26</option>
+            <option value="nao-sei-ainda">Ainda não sei / quero conversar</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-field">
+        <label for="motivo">Por que você quer ser promotor de evento Point 43?</label>
+        <textarea id="motivo" name="motivo" required></textarea>
+      </div>
+      <button type="submit" class="btn-primary form-submit">Enviar candidatura</button>
+      <div class="form-msg" id="form-msg"></div>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="footer-logo">POINT 43</div>
+    <div class="footer-tagline">Beach tennis com marca, método e comunidade.<br>Londrina · Arapongas · Expansão nacional em curso.</div>
+  </div>
+  <div class="footer-col">
+    <h4>Navegação</h4>
+    <ul>
+      <li><a href="https://point43.com.br" target="_blank">Site oficial</a></li>
+      <li><a href="https://franquias.point43.com.br" target="_blank">Franquias</a></li>
+      <li><a href="#calendario">Calendário de eventos</a></li>
+      <li><a href="#cadastro">Seja um promotor</a></li>
+    </ul>
+  </div>
+  <div class="footer-col">
+    <h4>Contato</h4>
+    <ul>
+      <li><a href="https://instagram.com/point43beachtennis" target="_blank">@point43beachtennis</a></li>
+      <li><a href="mailto:point43oficial@gmail.com">point43oficial@gmail.com</a></li>
+      <li><a href="https://wa.me/554399659158" target="_blank">WhatsApp</a></li>
+    </ul>
+  </div>
+</footer>
+<div class="footer-bottom">
+  <div class="footer-copy">© 2026 Point 43. Todos os direitos reservados.</div>
+  <div class="footer-copy">CNPJ 25.149.720/0001-44</div>
+</div>
+
+<!-- ══════════════ FIREBASE SDK ══════════════ -->
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+<script>
+/* ═══════════════════════════════════════════════════════════
+   CONFIGURAÇÃO FIREBASE
+   Projeto real "point43-promotores" (Firebase Console), configurado em 07/08/2026.
+   ═══════════════════════════════════════════════════════════ */
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyCj_LdvzzTR-hcXtAzThl4wxGBTLUNF9mA",
+  authDomain: "point43-promotores.firebaseapp.com",
+  databaseURL: "https://point43-promotores-default-rtdb.firebaseio.com",
+  projectId: "point43-promotores",
+  storageBucket: "point43-promotores.firebasestorage.app",
+  messagingSenderId: "748484907093",
+  appId: "1:748484907093:web:f9824b4b09f069085e44dc",
+  measurementId: "G-25K7N8WTRL"
+};
+
+let db = null;
+let firebaseOk = false;
+try {
+  if (FIREBASE_CONFIG.apiKey !== "TODO") {
+    firebase.initializeApp(FIREBASE_CONFIG);
+    db = firebase.database();
+    firebaseOk = true;
+  }
+} catch (e) { console.error('Firebase não configurado:', e); }
+
+document.getElementById('form-candidatura').addEventListener('submit', function (e) {
+  e.preventDefault();
+  const msg = document.getElementById('form-msg');
+  const btn = e.target.querySelector('.form-submit');
+
+  if (!firebaseOk) {
+    msg.textContent = 'Cadastro ainda não está ativo — fale direto no WhatsApp (43) 99965-9158 enquanto isso.';
+    msg.className = 'form-msg erro';
+    return;
+  }
+
+  const dados = {
+    nome: document.getElementById('nome').value,
+    cidade: document.getElementById('cidade').value,
+    whatsapp: document.getElementById('whatsapp').value,
+    email: document.getElementById('email').value,
+    experiencia: document.getElementById('experiencia').value,
+    eventoInteresse: document.getElementById('evento-interesse').value,
+    motivo: document.getElementById('motivo').value,
+    status: 'novo',
+    criadoEm: new Date().toISOString()
+  };
+
+  btn.disabled = true;
+  btn.textContent = 'Enviando...';
+
+  db.ref('candidatos').push(dados)
+    .then(() => {
+      msg.textContent = 'Candidatura enviada! A equipe Point 43 entra em contato em breve.';
+      msg.className = 'form-msg sucesso';
+      e.target.reset();
+      btn.disabled = false;
+      btn.textContent = 'Enviar candidatura';
+    })
+    .catch((err) => {
+      console.error(err);
+      msg.textContent = 'Algo deu errado. Tenta de novo ou chama no WhatsApp (43) 99965-9158.';
+      msg.className = 'form-msg erro';
+      btn.disabled = false;
+      btn.textContent = 'Enviar candidatura';
+    });
+});
+</script>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>

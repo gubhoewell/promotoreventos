@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Candidatos — Promotores Point 43</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --preto: #0A0A0A; --amarelo: #FFE000; --branco: #FFFFFF;
+    --cinza-escuro: #111111; --cinza-medio: #1A1A1A; --cinza-texto: #666666;
+  }
+  html, body { background: var(--preto); color: var(--branco); font-family: 'Montserrat', sans-serif; min-height: 100vh; }
+
+  /* LOGIN */
+  #login-screen {
+    min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px;
+  }
+  .login-box {
+    width: 100%; max-width: 340px; background: var(--cinza-escuro); border: 1px solid #1a1a1a;
+    border-radius: 8px; padding: 40px 32px; text-align: center;
+  }
+  .logo { font-family: 'Bebas Neue', sans-serif; font-size: 2rem; letter-spacing: 2px; margin-bottom: 6px; }
+  .logo span { color: var(--amarelo); }
+  .login-tag { font-size: 12px; color: var(--cinza-texto); margin-bottom: 28px; letter-spacing: 1px; text-transform: uppercase; }
+  #login-form { display: flex; flex-direction: column; gap: 14px; }
+  #login-form label { font-size: 11px; color: var(--cinza-texto); text-align: left; text-transform: uppercase; letter-spacing: 1px; }
+  #login-form input {
+    background: var(--cinza-medio); border: 1px solid #2a2a2a; color: var(--branco);
+    padding: 12px 14px; border-radius: 4px; font-size: 14px; outline: none;
+  }
+  #login-form input:focus { border-color: var(--amarelo); }
+  .btn-login {
+    background: var(--amarelo); color: var(--preto); font-weight: 800; font-size: 14px;
+    padding: 13px; border: none; border-radius: 4px; cursor: pointer; margin-top: 6px;
+  }
+  .btn-login:hover { opacity: .88; }
+  .error-msg { font-size: 12px; color: #e05252; min-height: 16px; }
+
+  /* APP */
+  #app { display: none; padding: 32px 5% 80px; max-width: 1100px; margin: 0 auto; }
+  .app-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 32px; flex-wrap: wrap; gap: 12px; }
+  .app-title { font-family: 'Bebas Neue', sans-serif; font-size: 2.2rem; letter-spacing: -0.01em; }
+  .app-title span { color: var(--amarelo); }
+  .btn-sair {
+    background: transparent; border: 1px solid #333; color: var(--branco);
+    padding: 8px 18px; border-radius: 4px; font-size: 12px; cursor: pointer; font-weight: 600;
+  }
+  .btn-sair:hover { border-color: var(--branco); }
+
+  .stats { display: flex; gap: 2px; margin-bottom: 32px; flex-wrap: wrap; }
+  .stat-card { background: var(--cinza-escuro); border-top: 2px solid var(--amarelo); padding: 20px 24px; min-width: 140px; }
+  .stat-valor { font-family: 'Bebas Neue', sans-serif; font-size: 2rem; color: var(--amarelo); line-height: 1; }
+  .stat-label { font-size: 11px; color: var(--cinza-texto); margin-top: 6px; text-transform: uppercase; letter-spacing: 1px; }
+
+  #lista-vazio { color: var(--cinza-texto); font-size: 14px; padding: 40px 0; text-align: center; }
+
+  .candidato-card {
+    background: var(--cinza-escuro); border: 1px solid #1a1a1a; border-radius: 6px;
+    padding: 24px; margin-bottom: 12px;
+  }
+  .candidato-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; margin-bottom: 14px; }
+  .candidato-nome { font-size: 1.1rem; font-weight: 700; }
+  .candidato-data { font-size: 11px; color: #555; }
+  .candidato-status {
+    font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
+    padding: 5px 12px; border-radius: 3px; border: 1px solid #333; background: transparent; color: #888;
+    cursor: pointer;
+  }
+  .candidato-status[data-status="novo"] { color: var(--amarelo); border-color: rgba(255,224,0,0.4); }
+  .candidato-status[data-status="aprovado"] { color: #4caf50; border-color: rgba(76,175,80,0.4); }
+  .candidato-status[data-status="descartado"] { color: #e05252; border-color: rgba(224,82,82,0.4); }
+  .candidato-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 12px; }
+  .candidato-campo-label { font-size: 10px; color: #555; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px; }
+  .candidato-campo-valor { font-size: 13px; color: #ccc; }
+  .candidato-motivo { font-size: 13px; color: #999; line-height: 1.6; background: var(--cinza-medio); padding: 12px 16px; border-radius: 4px; }
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="login-screen">
+  <div class="login-box">
+    <div class="logo">POINT<span>43</span></div>
+    <div class="login-tag">Candidatos — Promotores</div>
+    <form id="login-form">
+      <label for="senha">Senha de acesso</label>
+      <input type="password" id="senha" placeholder="••••••••" required autocomplete="current-password">
+      <button type="submit" class="btn-login">ENTRAR</button>
+      <div class="error-msg" id="error-msg"></div>
+    </form>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="app">
+  <div class="app-header">
+    <div class="app-title">Candidatos <span>Promotores</span></div>
+    <button class="btn-sair" onclick="sair()">SAIR</button>
+  </div>
+
+  <div class="stats">
+    <div class="stat-card"><div class="stat-valor" id="stat-total">0</div><div class="stat-label">Total</div></div>
+    <div class="stat-card"><div class="stat-valor" id="stat-novo">0</div><div class="stat-label">Novos</div></div>
+    <div class="stat-card"><div class="stat-valor" id="stat-aprovado">0</div><div class="stat-label">Aprovados</div></div>
+  </div>
+
+  <div id="lista-candidatos"></div>
+  <div id="lista-vazio" style="display:none;">Nenhuma candidatura recebida ainda.</div>
+</div>
+
+<!-- ══════════════ FIREBASE SDK ══════════════ -->
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+<script>
+/* Mesmo projeto Firebase usado em seja-promotor.html.
+   Regra do nó /candidatos no Realtime Database: {".read": true, ".write": true} —
+   leitura liberada pra esta página funcionar. A senha nesta tela é só uma trava
+   de acesso simples (client-side), não é segurança de verdade — quem souber a URL
+   do banco consegue ler os dados direto. Avaliar migrar pra Firebase Auth se o
+   volume de candidatos ou a sensibilidade dos dados justificar mais tarde. */
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyCj_LdvzzTR-hcXtAzThl4wxGBTLUNF9mA",
+  authDomain: "point43-promotores.firebaseapp.com",
+  databaseURL: "https://point43-promotores-default-rtdb.firebaseio.com",
+  projectId: "point43-promotores",
+  storageBucket: "point43-promotores.firebasestorage.app",
+  messagingSenderId: "748484907093",
+  appId: "1:748484907093:web:f9824b4b09f069085e44dc",
+  measurementId: "G-25K7N8WTRL"
+};
+
+const SENHA = 'p43promotor';
+
+let db = null;
+try {
+  if (FIREBASE_CONFIG.apiKey !== "TODO") {
+    firebase.initializeApp(FIREBASE_CONFIG);
+    db = firebase.database();
+  }
+} catch (e) { console.error('Firebase não configurado:', e); }
+
+function login() {
+  const senha = document.getElementById('senha').value;
+  if (senha === SENHA) {
+    document.getElementById('login-screen').style.display = 'none';
+    document.getElementById('app').style.display = 'block';
+    carregarCandidatos();
+  } else {
+    document.getElementById('error-msg').textContent = 'Senha incorreta.';
+  }
+}
+
+function sair() {
+  document.getElementById('app').style.display = 'none';
+  document.getElementById('login-screen').style.display = 'flex';
+  document.getElementById('senha').value = '';
+}
+
+function carregarCandidatos() {
+  const lista = document.getElementById('lista-candidatos');
+  const vazio = document.getElementById('lista-vazio');
+
+  if (!db) {
+    lista.innerHTML = '';
+    vazio.style.display = 'block';
+    vazio.textContent = 'Firebase ainda não configurado — ver comentário no topo do script.';
+    return;
+  }
+
+  db.ref('candidatos').on('value', (snap) => {
+    const dados = snap.val() || {};
+    const ids = Object.keys(dados).sort((a, b) => (dados[b].criadoEm || '').localeCompare(dados[a].criadoEm || ''));
+
+    document.getElementById('stat-total').textContent = ids.length;
+    document.getElementById('stat-novo').textContent = ids.filter(id => (dados[id].status || 'novo') === 'novo').length;
+    document.getElementById('stat-aprovado').textContent = ids.filter(id => dados[id].status === 'aprovado').length;
+
+    if (ids.length === 0) {
+      lista.innerHTML = '';
+      vazio.style.display = 'block';
+      vazio.textContent = 'Nenhuma candidatura recebida ainda.';
+      return;
+    }
+    vazio.style.display = 'none';
+
+    lista.innerHTML = ids.map(id => {
+      const c = dados[id];
+      const status = c.status || 'novo';
+      const data = c.criadoEm ? new Date(c.criadoEm).toLocaleString('pt-BR') : '';
+      return `
+        <div class="candidato-card">
+          <div class="candidato-top">
+            <div>
+              <div class="candidato-nome">${escapeHtml(c.nome || '—')}</div>
+              <div class="candidato-data">${data}</div>
+            </div>
+            <button class="candidato-status" data-status="${status}" onclick="cicloStatus('${id}', '${status}')">${status}</button>
+          </div>
+          <div class="candidato-grid">
+            <div><div class="candidato-campo-label">Cidade</div><div class="candidato-campo-valor">${escapeHtml(c.cidade || '—')}</div></div>
+            <div><div class="candidato-campo-label">WhatsApp</div><div class="candidato-campo-valor">${escapeHtml(c.whatsapp || '—')}</div></div>
+            <div><div class="candidato-campo-label">E-mail</div><div class="candidato-campo-valor">${escapeHtml(c.email || '—')}</div></div>
+            <div><div class="candidato-campo-label">Experiência</div><div class="candidato-campo-valor">${escapeHtml(c.experiencia || '—')}</div></div>
+            <div><div class="candidato-campo-label">Evento de interesse</div><div class="candidato-campo-valor">${escapeHtml(c.eventoInteresse || '—')}</div></div>
+          </div>
+          <div class="candidato-motivo">${escapeHtml(c.motivo || '')}</div>
+        </div>`;
+    }).join('');
+  });
+}
+
+function cicloStatus(id, atual) {
+  const ordem = ['novo', 'aprovado', 'descartado'];
+  const prox = ordem[(ordem.indexOf(atual) + 1) % ordem.length];
+  db.ref('candidatos/' + id + '/status').set(prox);
+}
+
+function escapeHtml(str) {
+  const d = document.createElement('div');
+  d.textContent = str;
+  return d.innerHTML;
+}
+
+document.getElementById('login-form').addEventListener('submit', (e) => {
+  e.preventDefault();
+  login();
+});
+</script>
+</body>
+</html>
